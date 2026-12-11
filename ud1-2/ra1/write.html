@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejemplo con document.write</title>
+      <!-- Cargamos la hoja de estilos de Pico.css desde CDN -->
+  <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+  >
+
+</head>
+<body>
+  <p id="salida">Mensaje de salida</p>
+  <button onclick="escribir('Привет (Privet)');">Ruso</button>
+  <button onclick="escribir('¡Hola!')">Español</button>
+  <button onclick="escribir('Hello!')">Inglés</button>
+  
+
+  <script>
+    function escribir(mensaje) {
+      // Al llamar a document.write tras la carga, se borra todo;
+      // por tanto, debemos reconstruir el HTML entero de nuevo:
+      //document.open();
+      document.write(`
+        <!DOCTYPE html>
+        <html lang="es">
+        <head>
+        <meta charset="UTF-8">
+        <title>Ejemplo con document.write</title>
+            <!-- Cargamos la hoja de estilos de Pico.css desde CDN -->
+        <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+        >
+      
+       </head>
+        <body>
+          <p id="salida">${mensaje}</p>
+          <button onclick="escribir('Привет (Privet)')">Ruso</button>
+          <button onclick="escribir('¡Hola!')">Español</button>
+          <button onclick="escribir('Hello!')">Inglés</button>
+        </body>
+        </html>
+      `);
+      document.close();
+    }
+  </script>
+
+</body>
+</html>

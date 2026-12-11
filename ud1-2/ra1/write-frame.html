@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+  <meta charset="UTF-8">
+  <title>Ejemplo con document.write</title>
+      <!-- Cargamos la hoja de estilos de Pico.css desde CDN -->
+  <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+  >
+
+</head>
+<body>
+  <!-- El marco actúa como documento independiente -->
+  <iframe id="marco" srcdoc="Mensaje de salida" style="display:block; margin-top:10px; height:50px;"></iframe>
+
+  <button onclick="escribirEnFrame('Привет (Privet)')">Ruso</button>
+  <button onclick="escribirEnFrame('¡Hola!')">Español</button>
+  <button onclick="escribirEnFrame('Hello!')">Inglés</button>
+
+  <script>
+    function escribirEnFrame(texto) {
+      const doc = document.getElementById('marco').contentWindow.document;
+      doc.open();
+      doc.write(`<p style="font-family:sans-serif; margin:0;">${texto}</p>`);
+      doc.close();
+    }
+  </script>
+
+</body>
+</html>

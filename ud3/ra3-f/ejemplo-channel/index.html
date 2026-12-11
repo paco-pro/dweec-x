@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Canal Privado - MessageChannel API</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <script src="index.js" defer></script>
+</head>
+<body>
+
+  <main class="container">
+    <header>
+      <h1>Comunicación Privada con <code>MessageChannel</code></h1>
+      <p>El documento padre crea el canal, conserva <code>port1</code> y transfiere <code>port2</code> al iframe.</p>
+    </header>
+
+    <article>
+      <h5>Enviar mensaje privado al Iframe (vía <code>port1</code>)</h5>
+      <div role="group">
+        <input type="text" id="input-mensaje" placeholder="Escribe un mensaje para el iframe...">
+        <button type="button" id="btn-enviar">Enviar por port1</button>
+      </div>
+      <p>Respuesta recibida en <code>port1</code>: <strong id="respuesta-iframe">Esperando conexión...</strong></p>
+    </article>
+
+    <iframe id="marcoPrivado" src="contenido.html" width="100%" height="300"></iframe>
+  </main>
+
+</body>
+</html>

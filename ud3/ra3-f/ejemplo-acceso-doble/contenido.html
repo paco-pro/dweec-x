@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Comunicación con Iframe - Subdocumento de Cálculos</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <script src="contenido.js" defer></script>
+</head>
+<body>
+
+  <main class="container">
+    <article>
+      <h3>Subdocumento (contenido.html)</h3>
+      <p>Ventas acumuladas: <strong id="texto-ventas">15400 €</strong></p>
+      
+      <progress id="barra-grafica" value="30" max="100"></progress>
+
+      <button type="button" id="btn-avisar-padre">
+        Notificar cierre al Padre (window.parent)
+      </button>
+    </article>
+  </main>
+
+</body>
+</html>

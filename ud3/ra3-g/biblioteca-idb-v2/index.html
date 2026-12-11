@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Biblioteca con IndexedDB - DWEC</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <style>
+    #tabla-libros td:first-child img {
+      width: 44px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 4px;
+      background-color: var(--pico-muted-border-color);
+    }
+    #tabla-libros td:last-child {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <header>
+      <hgroup>
+        <h1>Gestión de Biblioteca (IndexedDB v2)</h1>
+        <p>Almacenes relacionales (libros, socios, préstamos), transacciones multi-almacén y Blobs</p>
+      </hgroup>
+
+      <div class="grid">
+        <div role="group">
+          <button type="button" id="btn-nuevo-libro">+ Nuevo Libro</button>
+          <button type="button" class="secondary" id="btn-nuevo-socio">+ Nuevo Socio</button>
+          <button type="button" class="secondary outline" id="btn-vaciar-catalogo">Vaciar Catálogo</button>
+        </div>
+
+        <label>
+          <select id="filtro-genero" aria-label="Filtrar por género">
+            <option value="" selected>Todos los géneros</option>
+            <option value="Novela">Índice: Novela</option>
+            <option value="Ciencia Ficción">Índice: Ciencia Ficción</option>
+            <option value="Ensayo">Índice: Ensayo</option>
+            <option value="Poesía">Índice: Poesía</option>
+          </select>
+        </label>
+
+        <!-- Nuevo filtro conectado al índice 'por_anio' mediante IDBKeyRange.bound() -->
+        <label>
+          <select id="filtro-decada" aria-label="Filtrar por década">
+            <option value="" selected>Todos los años</option>
+            <option value="1450-1989">Clásicos (1450 - 1989)</option>
+            <option value="1990-1999">Década 1990 - 1999</option>
+            <option value="2000-2009">Década 2000 - 2009</option>
+            <option value="2010-2026">Actuales (2010 - 2026)</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <!-- Catálogo de Libros -->
+    <section>
+      <h2>Catálogo de Libros</h2>
+      <table id="tabla-libros">
+        <thead>
+          <tr>
+            <th>Portada</th>
+            <th>ISBN-13</th>
+            <th>Título</th>
+            <th>Género</th>
+            <th>Año</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="cuerpo-tabla"></tbody>
+      </table>
+    </section>
+
+    <!-- Historial de Préstamos (Almacén 'prestamos') -->
+    <section>
+      <h2>Registro de Préstamos</h2>
+      <table id="tabla-prestamos">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>ISBN Libro</th>
+            <th>DNI Socio</th>
+            <th>Fecha Salida</th>
+            <th>Estado Préstamo</th>
+          </tr>
+        </thead>
+        <tbody id="cuerpo-prestamos"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- Modal 1: Alta de Nuevo Libro -->
+  <dialog id="modal-libro">
+    <article>
+      <header>
+        <button aria-label="Cerrar" rel="prev" data-cerrar-modal="modal-libro"></button>
+        <h3>Alta de Nuevo Libro</h3>
+      </header>
+
+      <form id="form-libro">
+        <label for="isbn">
+          Código ISBN-13 (Clave Primaria)
+          <div role="group">
+            <input type="text" id="isbn" name="isbn" required readonly>
+            <button type="button" class="secondary" id="btn-generar-isbn">↻ Generar</button>
+          </div>
+        </label>
+
+        <label for="titulo">
+          Título del libro
+          <input type="text" id="titulo" name="titulo" placeholder="Ej. El Quijote" minlength="2" required>
+        </label>
+
+        <div class="grid">
+          <label for="genero">
+            Género literario
+            <select id="genero" name="genero" required>
+              <option value="" disabled selected>Selecciona...</option>
+              <option value="Novela">Novela</option>
+              <option value="Ciencia Ficción">Ciencia Ficción</option>
+              <option value="Ensayo">Ensayo</option>
+              <option value="Poesía">Poesía</option>
+            </select>
+          </label>
+
+          <label for="anio">
+            Año de publicación
+            <input type="number" id="anio" name="anio" min="1450" max="2026" placeholder="Ej. 2024" required>
+          </label>
+        </div>
+
+        <label for="portada">
+          Imagen de portada (Opcional - Se guarda como Blob binario)
+          <input type="file" id="portada" name="portada" accept="image/*">
+        </label>
+
+        <footer>
+          <button type="button" class="secondary" data-cerrar-modal="modal-libro">Cancelar</button>
+          <button type="submit">Guardar Libro</button>
+        </footer>
+      </form>
+    </article>
+  </dialog>
+
+  <!-- Modal 2: Alta de Nuevo Socio -->
+  <dialog id="modal-socio">
+    <article>
+      <header>
+        <button aria-label="Cerrar" rel="prev" data-cerrar-modal="modal-socio"></button>
+        <h3>Alta de Nuevo Socio</h3>
+      </header>
+
+      <form id="form-socio">
+        <label for="dni-socio">
+          DNI (Clave Primaria)
+          <input type="text" id="dni-socio" name="dni" placeholder="Ej. 12345678A" required>
+        </label>
+
+        <label for="nombre-socio">
+          Nombre completo
+          <input type="text" id="nombre-socio" name="nombre" placeholder="Ej. Ana García" required>
+        </label>
+
+        <label for="email-socio">
+          Correo electrónico (Índice único)
+          <input type="email" id="email-socio" name="email" placeholder="ana@ies.es" required>
+        </label>
+
+        <footer>
+          <button type="button" class="secondary" data-cerrar-modal="modal-socio">Cancelar</button>
+          <button type="submit">Guardar Socio</button>
+        </footer>
+      </form>
+    </article>
+  </dialog>
+
+  <!-- Modal 3: Registrar Préstamo (Transacción multi-almacén) -->
+  <dialog id="modal-prestamo">
+    <article>
+      <header>
+        <button aria-label="Cerrar" rel="prev" data-cerrar-modal="modal-prestamo"></button>
+        <h3>Registrar Préstamo</h3>
+      </header>
+
+      <form id="form-prestamo">
+        <label for="prestamo-isbn">
+          ISBN del libro seleccionado
+          <input type="text" id="prestamo-isbn" name="isbn" readonly required>
+        </label>
+
+        <label for="select-socio">
+          Seleccionar socio registrado
+          <select id="select-socio" name="dni" required>
+            <!-- Opciones cargadas dinámicamente desde el almacén 'socios' -->
+          </select>
+        </label>
+
+        <footer>
+          <button type="button" class="secondary" data-cerrar-modal="modal-prestamo">Cancelar</button>
+          <button type="submit">Confirmar Préstamo</button>
+        </footer>
+      </form>
+    </article>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

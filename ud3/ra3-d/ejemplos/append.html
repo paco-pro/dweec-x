@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+ <meta charset="UTF-8">
+ <title>prepend, append, replaceChildren</title>
+ <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+</head>
+
+
+<body>
+ <main class="container">
+   <h2>Manipulación moderna del DOM</h2>
+
+
+   <!-- Botonera de pruebas -->
+   <div role="group">
+     <button id="btn-prepend">1. prepend() (Al principio)</button>
+     <button id="btn-append">2. append() (Al final)</button>
+     <button id="btn-replace">3. replaceChildren() (Sustituir)</button>
+     <button id="btn-vaciar" class="secondary">4. replaceChildren() (Vaciar)</button>
+   </div>
+
+
+   <!-- Botón extra para demostrar seguridad XSS -->
+   <p>
+     <button id="btn-xss" class="contrast outline">
+       Probar inyección XSS en append()
+     </button>
+   </p>
+
+
+   <!-- Contenedor diana -->
+   <ul id="lista">
+     <li>Elemento inicial (base)</li>
+   </ul>
+ </main>
+
+
+ <!-- Script externo -->
+ <script src="append.js"></script>
+</body>
+</html>

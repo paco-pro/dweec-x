@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <title>Bienvenidos!</title>
+    <link rel="stylesheet" href="https://unpkg.com/@picocss/pico@latest/css/pico.min.css">
+  </head>
+  <body>
+      <h1 class="title">Carga Condicional de Temporal</h1>
+
+    <script>
+        // Función para cargar el script de forma asíncrona
+        function cargarScript(src) {
+            return new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                script.src = src;
+                script.onload = resolve;
+                script.onerror = reject;
+                document.head.appendChild(script);
+            });
+        }
+
+        async function comprobarYArrancar() {
+            // Comprobación de disponibilidad nativa
+            if (!("Temporal" in window)) {
+                console.log("Cargando polyfill desde CDN...");
+                // Cambia la URL por la de la versión exacta que uses de @js-temporal/polyfill
+                await cargarScript('https://cdn.jsdelivr.net/npm/temporal-polyfill@1.0.8/full/global.min.js'); 
+            } else {
+                console.log("Temporal nativo detectado.");
+            }
+
+            // Código principal
+            const ahora = Temporal.Now.instant();
+            console.log("Momento exacto:", ahora.toString());
+        }
+        //delete window.Temporal;
+        comprobarYArrancar();
+    </script>
+</body>
+</html>

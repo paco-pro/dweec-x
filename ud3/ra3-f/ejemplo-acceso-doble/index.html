@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Comunicación con Iframe - contentWindow y contentDocument</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <!-- El atributo defer asegura que el JS se ejecute cuando todo el HTML ya existe -->
+  <script src="index.js" defer></script>
+</head>
+<body>
+
+  <main class="container">
+    <header>
+      <h1>Ventana Contenedora (Padre)</h1>
+      <p id="estado-padre">Estado: <strong>Sin datos recibidos del marco</strong></p>
+    </header>
+
+    <article>
+      <h5>Acciones desde el Padre hacia el Iframe (contentWindow)</h5>
+      <button type="button" id="btn-leer-iframe">
+        Leer variable <code>totalVentas</code> e invocar <code>actualizarGrafica()</code>
+      </button>
+      <p id="resultado-caso-a"></p>
+    </article>
+
+    <iframe id="marcoCalculos" src="contenido.html" width="100%" height="320"></iframe>
+  </main>
+
+</body>
+</html>

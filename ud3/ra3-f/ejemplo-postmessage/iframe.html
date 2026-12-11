@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Contenido del Iframe</title>
+</head>
+<body style="background-color: #f0f4f8;">
+  <h2>Soy el Iframe</h2>
+  <p id="mensajeRecibido">Aún no hay mensajes.</p>
+
+  <script>
+    const parrafo = document.getElementById('mensajeRecibido');
+
+    // 1. RECIBIR mensaje desde la página principal
+    window.addEventListener('message', (evento) => {
+      // VALIDACIÓN DE SEGURIDAD (descomentar y ajustar en producción):
+      // if (evento.origin !== 'https://dominio-principal.com') return;
+
+      if (evento.data && evento.data.tipo === 'SALUDO') {
+        parrafo.textContent = evento.data.texto;
+
+        // 2. RESPONDER a la ventana padre (window.parent)
+        const respuesta = { tipo: 'RESPUESTA', texto: '¡Mensaje recibido correctamente!' };
+        evento.source.postMessage(respuesta, evento.origin === 'null' ? '*' : evento.origin);
+        console.log(evento);
+      }
+    });
+  </script>
+</body>
+</html>

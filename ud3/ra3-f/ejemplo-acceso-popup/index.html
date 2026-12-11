@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ventana Padre - Control de Popup</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <script src="index.js" defer></script>
+</head>
+<body>
+
+  <main class="container">
+    <header>
+      <h1>Ventana Principal (Padre)</h1>
+      <p id="estado-padre">Estado: <strong>Ventana hija cerrada</strong></p>
+    </header>
+
+    <article>
+      <h5>1. Gestión de la Ventana Hija</h5>
+      <div role="group">
+        <button type="button" id="btn-abrir-hija">Abrir Ventana Hija (window.open)</button>
+        <button type="button" class="secondary" id="btn-cerrar-hija">Cerrar Ventana Hija</button>
+      </div>
+    </article>
+
+    <article>
+      <h5>2. Invocación desde el Padre hacia la Hija</h5>
+      <button type="button" id="btn-leer-hija">
+        Leer <code>totalVentas</code> e invocar <code>actualizarGrafica()</code> en la hija
+      </button>
+      <p id="resultado-caso-a"></p>
+    </article>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Actividad 3.3.2 - Desplazamiento Suave</title>
+  <link rel="stylesheet" href="https://jsdelivr.net">
+  <style>
+    /* Altura mínima para forzar el scroll vertical */
+    .relleno {
+      min-height: 400px;
+    }
+
+    /* Posicionamiento fijo requerido por el enunciado */
+    #btnTop {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: auto; /* Evita que Pico.css lo estire al 100% del ancho */
+      border-radius: 50px;
+      z-index: 100;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Módulo DWEC - Documento Extenso de Lectura</h1>
+
+    <article class="relleno">
+      <header><strong>Bloque 1: Contenidos de Arquitecturas Web (UD 1)</strong></header>
+      <p>Párrafo extenso de contenido para generar desplazamiento vertical en el documento...</p>
+    </article>
+
+    <article class="relleno">
+      <header><strong>Bloque 2: Sintaxis del Lenguaje JavaScript (UD 2)</strong></header>
+      <p>Párrafo extenso de contenido para generar desplazamiento vertical en el documento...</p>
+    </article>
+
+    <article class="relleno">
+      <header><strong>Bloque 3: Objetos Predefinidos y Entorno de Ventanas (UD 3)</strong></header>
+      <p>Párrafo extenso de contenido para generar desplazamiento vertical en el documento...</p>
+    </article>
+
+    <article class="relleno">
+      <header><strong>Bloque 4: Funciones, Arrays y POO (UD 4)</strong></header>
+      <p>Párrafo extenso de contenido para generar desplazamiento vertical en el documento...</p>
+    </article>
+  </main>
+
+  <button id="btnTop">↑ Subir al inicio</button>
+
+  <script src="app.js"></script>
+</body>
+</html>

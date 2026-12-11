@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Citas Clínicas - DWEC</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+</head>
+<body>
+
+  <main class="container">
+    <header>
+      <hgroup>
+        <h1>Gestión de Citas Clínicas</h1>
+        <p>Alta de pacientes mediante ventana modal nativa y avisos con Notification API</p>
+      </hgroup>
+
+      <button type="button" id="btn-abrir-modal">+ Nueva Cita</button>
+    </header>
+
+    <section>
+      <h2>Agenda de Pacientes</h2>
+      <table id="tabla-pacientes">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre completo</th>
+            <th>Especialidad</th>
+            <th>Fecha</th>
+          </tr>
+        </thead>
+        <tbody id="cuerpo-pacientes">
+          <!-- Filas insertadas dinámicamente desde app.js -->
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <dialog id="modal-paciente">
+    <article>
+      <header>
+        <h3>Registrar Nueva Cita</h3>
+      </header>
+
+      <form method="dialog" id="form-paciente">
+        <label for="nombre">
+          Nombre completo
+          <input type="text" id="nombre" name="nombre" placeholder="Ej. Lucía Navarro" minlength="2" required>
+        </label>
+
+        <label for="especialidad">
+          Especialidad
+          <select id="especialidad" name="especialidad" required>
+            <option value="" disabled selected>Selecciona una especialidad...</option>
+            <option value="Cardiología">Cardiología</option>
+            <option value="Dermatología">Dermatología</option>
+            <option value="Traumatología">Traumatología</option>
+            <option value="Pediatría">Pediatría</option>
+          </select>
+        </label>
+
+        <label for="fecha">
+          Fecha de cita
+          <input type="date" id="fecha" name="fecha" required>
+        </label>
+
+        <footer>
+          <button type="button" class="secondary" id="btn-cancelar">Cancelar</button>
+          <button type="submit" id="btn-guardar">Guardar cita</button>
+        </footer>
+      </form>
+    </article>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Conectividad - DWEC</title>
+  <link rel="stylesheet" href="https://unpkg.com/@picocss/pico@latest/css/pico.min.css">
+</head>
+<body>
+    <h2>Estado de Red</h2>
+    <h3 id="indicadorEstado">Verificando...</h3>
+
+    <h4>Registro de Eventos de Conectividad</h4>
+    <table>
+      <thead>
+        <tr>
+          <th>Evento</th>
+          <th>Hora del Sistema</th>
+        </tr>
+      </thead>
+      <tbody id="cuerpoHistorial"></tbody>
+    </table>
+
+    <button id="btnRedireccion">Ir a Soporte</button>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

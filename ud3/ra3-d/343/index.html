@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Seguridad en el DOM - textContent vs innerHTML</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <article>
+      <header>
+        <h2><code>textContent</code> vs <code>innerHTML</code></h2>
+      </header>
+
+      <label for="inputTexto">Introduce texto o código HTML de prueba:</label>
+      <input type="text" id="inputTexto" value='<strong>Texto en Negrita</strong> y <span style="color:red;">Color Rojo</span>'>
+
+      <div class="grid">
+        <button id="btnTextoSeguro">Insertar como Texto Seguro</button>
+        <button id="btnHtml" class="secondary">Insertar como HTML</button>
+      </div>
+
+      <hr>
+
+      <p><strong>Resultado en el contenedor:</strong></p>
+      <article id="contenedorResultado">
+        El resultado aparecerá aquí...
+      </article>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Comunicación con Iframe - contentWindow y contentDocument</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+</head>
+<body>
+<body>
+
+  <main class="container">
+    <h1>Panel Principal (Documento Padre)</h1>
+
+    <!-- Controles en la página principal para interactuar con el iframe -->
+    <div role="group">
+      <input type="text" id="input-titulo" placeholder="Nuevo título para el reporte...">
+      <button type="button" id="btn-cambiar-dom">1. Modificar DOM (contentDocument)</button>
+      <button type="button" class="secondary" id="btn-llamar-funcion">2. Ejecutar Función (contentWindow)</button>
+    </div>
+
+    <p>Estado leído desde el interior del iframe: <strong id="salida-estado">Esperando...</strong></p>
+
+    <!-- Iframe del mismo origen -->
+    <iframe 
+      id="marcoReportes" 
+      style="width: 100%; height: 220px; border: 2px solid #334155; border-radius: 8px;"
+      srcdoc='
+        <!DOCTYPE html>
+        <html lang="es">
+        <head>
+          <style>
+            body { font-family: system-ui, sans-serif; padding: 1.5rem; background: #0f172a; color: #f8fafc; }
+            .alerta { padding: 0.8rem; background: #1e293b; border-left: 4px solid #38bdf8; margin-top: 1rem; }
+          </style>
+        </head>
+        <body>
+          <h2 id="titulo-reporte">Reporte Mensual de Ventas</h2>
+          <p id="contador-visitas">Visitas registradas: <span>0</span></p>
+          <div class="alerta" id="caja-mensaje">Subdocumento cargado y listo.</div>
+
+          <script>
+            let visitas = 0;
+
+            // Función global definida DENTRO del window del iframe
+            function actualizarEstadisticas(nuevoEstado) {
+              visitas++;
+              document.querySelector("#contador-visitas span").textContent = visitas;
+              document.getElementById("caja-mensaje").textContent = nuevoEstado;
+              return visitas; // Devuelve el dato al documento padre
+            }
+          </script>
+        </body>
+        </html>
+      '>
+    </iframe>
+  </main>
+
+  <script src="script.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Subdocumento Receptor</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <script src="contenido.js" defer></script>
+</head>
+<body>
+
+  <main class="container">
+    <article>
+      <h3>Interior del Iframe (Receptor de <code>port2</code>)</h3>
+      <p>Último mensaje recibido por <code>port2</code>: <mark id="mensaje-recibido">Ninguno todavía</mark></p>
+      
+      <button type="button" class="secondary" id="btn-responder">
+        Responder al Padre por port2
+      </button>
+    </article>
+  </main>
+
+</body>
+</html>

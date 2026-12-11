@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejemplo con document.write</title>
+</head>
+<body>
+
+  <p id="salida">Mensaje de salida</p>
+
+  <button onclick='document.write(`
+        <!DOCTYPE html>
+        <html lang="es">
+        <body>
+        <p id="salida">Ruso</p>
+	<!-- Usamos comillas simples para el onclick interno, y &quot; para el texto de JavaScript -->
+    <!-- Pasamos las comillas dobles de forma segura usando entidades HTML dobles -->
+    <button onclick="document.getElementById(&amp;quot;salida&amp;quot;).innerText=&amp;quot;Ruso&amp;quot;">Ruso</button>
+    <button onclick="document.getElementById(&amp;quot;salida&amp;quot;).innerText=&amp;quot;Español&amp;quot;">Español</button>
+    <button onclick="document.getElementById(&amp;quot;salida&amp;quot;).innerText=&amp;quot;Inglés&amp;quot;">Inglés</button>
+
+        </body>
+        </html>
+      `);'>Ruso</button>
+  <button onclick="escribir('¡Hola!')">Español</button>
+  <button onclick="escribir('Hello!')">Inglés</button>
+
+
+  <script>
+    function escribir(mensaje) {
+      // Al llamar a document.write tras la carga, se borra todo;
+      // por tanto, debemos reconstruir el HTML entero de nuevo:
+      //document.open();
+      document.write("");
+      document.write(`
+        <!DOCTYPE html>
+        <html lang="es">
+        <body>
+          <p id="salida">${mensaje}</p>
+          <button onclick="escribir('Привет (Privet)')">Ruso</button>
+          <button onclick="escribir('¡Hola!')">Español</button>
+          <button onclick="escribir('Hello!')">Inglés</button>
+
+        </body>
+        </html>
+      `);
+      //document.close();
+    }
+  </script>
+
+</body>
+</html>

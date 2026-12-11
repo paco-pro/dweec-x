@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <title>Práctica Básica: dialog con formulario</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+</head>
+<body>
+
+  <h1>Catálogo de Biblioteca</h1>
+  <button id="btn-nuevo-libro">+ Registrar Nuevo Libro</button>
+
+  <table id="tabla-libros">
+    <thead>
+      <tr>
+        <th>ISBN</th>
+        <th>Título</th>
+        <th>Género</th>
+        <th>Año</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody id="cuerpo-tabla">
+      <!-- Filas generadas con JS -->
+    </tbody>
+  </table> 
+
+  <dialog id="modal-libro">
+    <article>
+      <header>
+        <button aria-label="Cerrar" rel="prev" id="btn-cerrar-x"></button>
+        <h3>Alta de Nuevo Libro</h3>
+      </header>
+
+      <form id="form-libro">
+        <label for="titulo">
+          Título del libro
+          <input type="text" id="titulo" name="titulo" placeholder="Ej. El Quijote" minlength="2" required>
+        </label>
+
+        <label for="genero">
+          Género literario
+          <select id="genero" name="genero" required>
+            <option value="" disabled selected>Selecciona un género...</option>
+            <option value="Novela">Novela</option>
+            <option value="Ciencia Ficción">Ciencia Ficción</option>
+            <option value="Ensayo">Ensayo</option>
+            <option value="Poesía">Poesía</option>
+          </select>
+        </label>
+
+        <label for="anio">
+          Año de publicación
+          <input type="number" id="anio" name="anio" min="1450" max="2026" placeholder="Ej. 2024" required>
+        </label>
+
+        <footer>
+          <button type="button" class="secondary" id="btn-cancelar">Cancelar</button>
+          <button type="submit">Guardar Libro</button>
+        </footer>
+      </form>
+    </article>
+  </dialog>
+
+<script src="script.js"></script>
+</body>
+</html>

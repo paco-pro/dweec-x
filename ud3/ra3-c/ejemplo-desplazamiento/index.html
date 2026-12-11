@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Prueba de Scroll con Pico.css</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <!-- Carga del JavaScript externo cuando el HTML esté listo -->
+  <script src="script.js" defer></script>
+  <style>
+    /* Altura extra entre secciones para que haya suficiente espacio para hacer scroll */
+    section {
+      min-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .destacado {
+      border-left: 5px solid var(--pico-primary);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <!-- Panel inicial con botones de prueba -->
+    <section id="inicio">
+      <article>
+        <header>
+          <h1>Laboratorio de Scroll en JavaScript</h1>
+        </header>
+        <p>Usa los botones para probar cómo funciona <code>scrollIntoView()</code> y <code>window.scrollTo()</code>:</p>
+        
+        <div class="grid">
+          <button id="btn-matriculacion">
+            Ir a #seccion-matriculacion (smooth / center)
+          </button>
+          <button id="btn-mi-seccion" class="secondary">
+            Ir a #mi-seccion (smooth / center)
+          </button>
+        </div>
+        <br>
+        <button class="outline btn-bajar">
+          Bajar 1 pantalla (window.scrollTo)
+        </button>
+      </article>
+    </section>
+
+    <!-- Sección de relleno -->
+    <section>
+      <article>
+        <h2>Sección intermedia</h2>
+        <p>Este bloque sirve para generar espacio vertical y apreciar mejor la animación de desplazamiento.</p>
+        <button class="outline btn-bajar">Bajar 1 pantalla más</button>
+      </article>
+    </section>
+
+    <!-- Tu primer destino: #seccion-matriculacion -->
+    <section id="seccion-matriculacion">
+      <article class="destacado">
+        <header>
+          <h2>Sección de Matriculación (<code>#seccion-matriculacion</code>)</h2>
+        </header>
+        <p>
+          Has llegado aquí usando <code>getElementById("seccion-matriculacion")</code> con 
+          <code>block: 'center'</code>, por lo que esta tarjeta queda centrada verticalmente en tu pantalla.
+        </p>
+        <footer>
+          <button class="secondary btn-subir">Volver arriba</button>
+        </footer>
+      </article>
+    </section>
+
+    <!-- Tu segundo destino: #mi-seccion -->
+    <section id="mi-seccion">
+      <article class="destacado">
+        <header>
+          <h2>Mi Sección (<code>#mi-seccion</code>)</h2>
+        </header>
+        <p>
+          Has llegado aquí usando <code>querySelector('#mi-seccion')</code> con 
+          <code>behavior: 'smooth'</code>, <code>block: 'center'</code> e <code>inline: 'nearest'</code>.
+        </p>
+        <footer>
+          <button class="secondary btn-subir">Volver arriba</button>
+        </footer>
+      </article>
+    </section>
+  </main>
+
+</body>
+</html>

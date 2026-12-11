@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Página Principal</title>
+</head>
+<body>
+  <h1>Página Principal</h1>
+  <button id="btnEnviar">Enviar mensaje al Iframe</button>
+  <p id="respuestaIframe">Esperando respuesta...</p>
+
+  <iframe id="miIframe" name="marcoHijo" src="iframe.html" width="400" height="200"></iframe>
+
+  <script>
+    const btnEnviar = document.getElementById('btnEnviar');
+    const textoRespuesta = document.getElementById('respuestaIframe');
+
+    // 1. ENVIAR mensaje al iframe usando window.frames
+    btnEnviar.addEventListener('click', () => {
+      const ventanaIframe = window.frames['marcoHijo'];
+      const datos = { tipo: 'SALUDO', texto: '¡Hola desde la ventana principal!' };
+
+      // El segundo parámetro indica qué dominio tiene permiso para leer el mensaje. USar URL exacta en produccion.
+      ventanaIframe.postMessage(datos, '*'); 
+    });
+
+    // 2. RECIBIR respuesta desde el iframe
+    window.addEventListener('message', (evento) => {
+      // VALIDACIÓN DE SEGURIDAD (descomentar y ajustar en producción):
+      // if (evento.origin !== 'https://dominio-del-iframe.com') return;
+
+      if (evento.data && evento.data.tipo === 'RESPUESTA') {
+        textoRespuesta.textContent = `El iframe dice: ${evento.data.texto}`;
+      }
+    });
+  </script>
+</body>
+</html>

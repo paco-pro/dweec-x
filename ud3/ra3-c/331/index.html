@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Actividad 3.3.1 - Manipulación de Estilos</title>
+  <link rel="stylesheet" href="https://jsdelivr.net">
+  <style>
+    /* Estilos iniciales estrictos requeridos por el enunciado */
+    #miCaja {
+      width: 200px;
+      height: 100px;
+      border: 2px solid #ff0000;
+      background-color: #fff0f0;
+      transition: all 0.3s ease;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <article>
+      <header>
+        <h2>Manipulación Directa de Estilos con JavaScript</h2>
+      </header>
+
+      <div id="miCaja">Contenido de la caja</div>
+
+      <!-- Contenedor .grid de Pico.css para alinear ambos botones en una fila -->
+      <div class="grid">
+        <button id="btnModificar">Modificar Estilo</button>
+        <button id="btnRestablecer" class="secondary">Restablecer Estilo</button>
+      </div>
+    </article>
+  </main>
+
+  <!-- Enlace al archivo JavaScript externo -->
+  <script src="app.js"></script>
+</body>
+</html>

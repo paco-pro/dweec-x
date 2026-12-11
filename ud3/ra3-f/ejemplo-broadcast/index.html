@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Sincronización de Pestañas - BroadcastChannel</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <main class="container">
+    <header>
+      <h1>Panel de Usuario (Pestaña Autónoma)</h1>
+      <p>Abre esta misma URL en <strong>dos o más pestañas</strong> diferentes para probar la difusión en tiempo real.</p>
+    </header>
+
+    <!-- Estado de la sesión en esta pestaña -->
+    <article id="panel-sesion">
+      <h3>Estado de Sesión: <mark id="estado-usuario">Conectado (Ana García)</mark></h3>
+      <p>Último evento recibido: <strong id="ultimo-evento">Ninguno todavía</strong></p>
+
+      <div role="group">
+        <button type="button" id="btn-cambiar-tema">Cambiar Tema (Claro / Oscuro) en todas</button>
+        <button type="button" class="contrast" id="btn-logout">Cerrar Sesión en todas (LOGOUT)</button>
+        <button type="button" class="secondary" id="btn-login" hidden>Volver a Iniciar Sesión</button>
+      </div>
+    </article>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Práctica History API - DAW</title>
+  <link rel="stylesheet" href="https://unpkg.com/@picocss/pico@latest/css/pico.min.css">
+
+</head>
+<body>
+
+  <!-- Navegación Principal (pushState) -->
+  <div class="menu-principal">
+    <button id="btn-inicio" class="btn-nav">Inicio</button>
+    <button id="btn-modulos" class="btn-nav">Módulos DAW</button>
+    <button id="btn-contacto" class="btn-nav">Contacto</button>
+  </div>
+
+  <!-- Barra de Filtros (replaceState) -->
+  <div class="barra-filtros">
+    <span>Filtros de Módulos:<br /></span>
+    <button id="btn-filtro-1" class="btn-filtro">Filtrar 1º Curso</button>
+    <button id="btn-filtro-2" class="btn-filtro">Filtrar 2º Curso</button>
+  </div>
+
+  <!-- Contenedor donde se inyecta la vista -->
+  <main id="contenedor-vista">
+    <!-- Contenido inyectado dinámicamente -->
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

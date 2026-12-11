@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+
+  <title>Ejemplos 3.4 </title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+</head>
+
+<body>
+  <main class="container">
+    <h2>Práctica: <code>insertAdjacentHTML()</code></h2>
+    <p>Pulsa los botones para insertar etiquetas en las 4 posiciones:</p>
+
+    <div role="group">
+      <button id="btn-beforebegin">1. beforebegin</button>
+      <button id="btn-afterbegin">2. afterbegin</button>
+      <button id="btn-beforeend">3. beforeend</button>
+      <button id="btn-afterend">4. afterend</button>
+    </div>
+
+    <section>
+      <article id="elementoDiana" style="border: 3px solid #0172ad;">
+        <p><strong>Contenido original dentro de <code>#elementoDiana</code></strong></p>
+      </article>
+    </section>
+
+    <button id="btn-reiniciar" class="secondary outline">Reiniciar ejemplo</button>
+  </main>
+
+  <script src="insertext.js"></script>
+</body>
+</html>

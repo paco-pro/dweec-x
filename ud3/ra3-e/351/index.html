@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestión de Citas - Dialog</title>
+  <!-- 1. Framework base -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+      <h1>Panel de Citas Médicas</h1>
+      <button type="button" id="btn-abrir-modal" class="btn-primario">+ Nueva Cita</button>
+ 
+    <table id="tabla-pacientes">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Paciente</th>
+          <th>Especialidad</th>
+          <th>Fecha</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="cuerpo-tabla">
+        <!-- Filas generadas dinámicamente -->
+      </tbody>
+    </table>
+
+
+  <dialog id="modal-paciente">
+    <form id="form-paciente" method="dialog">
+      <h2>Registrar Nueva Cita</h2>
+
+      <div >
+        <label for="nombre">Nombre completo:</label>
+        <input type="text" id="nombre" name="nombre" required minlength="3" placeholder="Ej. Ana López">
+      </div>
+
+      <div>
+        <label for="especialidad">Especialidad:</label>
+        <select id="especialidad" name="especialidad" required>
+          <option value="">Seleccione una opción...</option>
+          <option value="Cardiología">Cardiología</option>
+          <option value="Dermatología">Dermatología</option>
+          <option value="Traumatología">Traumatología</option>
+          <option value="Pediatría">Pediatría</option>
+        </select>
+      </div>
+
+      <div >
+        <label for="fecha">Fecha de la cita:</label>
+        <input type="date" id="fecha" name="fecha" required>
+      </div>
+
+      <menu>
+        <button type="button" id="btn-cancelar" class="secondary">Cancelar</button>
+        <button type="submit">Guardar Cita</button>
+      </menu>
+    </form>
+  </dialog>
+</body>
+</html>
+

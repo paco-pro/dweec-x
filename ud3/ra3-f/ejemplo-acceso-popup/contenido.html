@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ventana Hija - Reportes</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <script src="contenido.js" defer></script>
+</head>
+<body>
+
+  <main class="container">
+    <article>
+      <h3>Ventana Hija (contenido.html)</h3>
+      <p>Ventas acumuladas: <strong id="texto-ventas">15400 €</strong></p>
+      
+      <progress id="barra-grafica" value="30" max="100"></progress>
+
+      <div role="group">
+        <button type="button" id="btn-avisar-padre">
+          Notificar al Padre (window.opener)
+        </button>
+        <button type="button" class="secondary" id="btn-autocerrar">
+          Notificar y Cerrarme
+        </button>
+      </div>
+    </article>
+  </main>
+
+</body>
+</html>
